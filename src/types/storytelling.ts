@@ -75,8 +75,10 @@ export interface FinancialNarrative {
   timeline: {
     start: string;
     end: string;
+    totalReportingYears: number;
     yearsWithData: number;
     yearsWithMissingData: number;
+    missingYears: string[];
   };
 }
 

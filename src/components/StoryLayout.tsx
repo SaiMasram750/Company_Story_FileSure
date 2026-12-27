@@ -79,8 +79,16 @@ export function StoryLayout({ narrative, filings }: StoryLayoutProps) {
               <p className="text-2xl font-bold text-text-primary">{narrative.timeline.start}</p>
             </div>
             <div className="text-center">
+              <p className="text-sm text-text-secondary mb-2">Start Year</p>
+              <p className="text-2xl font-bold text-text-primary">{narrative.timeline.start}</p>
+            </div>
+            <div className="text-center">
               <p className="text-sm text-text-secondary mb-2">End Year</p>
               <p className="text-2xl font-bold text-text-primary">{narrative.timeline.end}</p>
+            </div>
+            <div className="text-center">
+              <p className="text-sm text-text-secondary mb-2">Total Financial Years</p>
+              <p className="text-2xl font-bold text-text-primary">{narrative.timeline.totalReportingYears}</p>
             </div>
             <div className="text-center">
               <p className="text-sm text-text-secondary mb-2">Years with Data</p>
@@ -92,6 +100,12 @@ export function StoryLayout({ narrative, filings }: StoryLayoutProps) {
                 {narrative.timeline.yearsWithMissingData}
               </p>
             </div>
+            {narrative.timeline.missingYears.length > 0 && (
+              <div className="text-center">
+                <p className="text-sm text-text-secondary mb-2">Missing Financial Years</p>
+                <p className="text-sm font-semibold text-warning-600">{narrative.timeline.missingYears.join(', ')}</p>
+              </div>
+            )}
           </div>
         </section>
 

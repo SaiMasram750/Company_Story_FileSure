@@ -236,31 +236,74 @@ export function detectLargeChanges(filings: NormalizedFiling[]): Array<{
 
 /**
  * Detect gaps in financial data (missing years)
+ * Returns actual missing years between first and last available year
  */
 export function detectDataGaps(filings: NormalizedFiling[]): Array<{
   startYear: string;
   endYear: string;
   gapYears: number;
+  missingYears: string[];
 }> {
-  const years = getAllYearMetrics(filings)
+  const allYears = getAllYearMetrics(filings);
+  const availableYears = allYears
     .filter(y => y.revenue !== null || y.profit !== null)
     .map(y => getYearNumber(y.year));
 
-  if (years.length < 2) return [];
+  if (availableYears.length < 2) return [];
 
+  const sortedAvailable = [...new Set(availableYears)].sort((a, b) => a - b);
+  const firstYear = sortedAvailable[0];
+  const lastYear = sortedAvailable[sortedAvailable.length - 1];
+
+  // Generate all expected years in range
+  const expectedYears: number[] = [];
+  for (let year = firstYear; year <= lastYear; year++) {
+    expectedYears.push(year);
+  }
+
+  // Find missing years
+  const missingYearNumbers = expectedYears.filter(year => !sortedAvailable.includes(year));
+
+  if (missingYearNumbers.length === 0) return [];
+
+  // Group consecutive missing years into gaps
   const gaps = [];
-  const sortedYears = [...new Set(years)].sort((a, b) => a - b);
+  let gapStart = missingYearNumbers[0];
+  let gapEnd = missingYearNumbers[0];
 
-  for (let i = 1; i < sortedYears.length; i++) {
-    const gapSize = sortedYears[i] - sortedYears[i - 1] - 1;
-    if (gapSize > 0) {
+  for (let i = 1; i < missingYearNumbers.length; i++) {
+    if (missingYearNumbers[i] === gapEnd + 1) {
+      gapEnd = missingYearNumbers[i];
+    } else {
+      // Gap ended, record it
+      const gapSize = gapEnd - gapStart + 1;
+      const missingYearsInGap = missingYearNumbers.slice(
+        missingYearNumbers.indexOf(gapStart),
+        missingYearNumbers.indexOf(gapEnd) + 1
+      );
       gaps.push({
-        startYear: `${sortedYears[i - 1]}-${String(sortedYears[i - 1] + 1).slice(-2)}`,
-        endYear: `${sortedYears[i]}-${String(sortedYears[i] + 1).slice(-2)}`,
+        startYear: `${gapStart - 1}-${String(gapStart).slice(-2)}`,
+        endYear: `${gapEnd}-${String(gapEnd + 1).slice(-2)}`,
         gapYears: gapSize,
+        missingYears: missingYearsInGap.map(y => `${y}-${String(y + 1).slice(-2)}`),
       });
+      gapStart = missingYearNumbers[i];
+      gapEnd = missingYearNumbers[i];
     }
   }
+
+  // Add final gap
+  const finalGapSize = gapEnd - gapStart + 1;
+  const finalMissingYears = missingYearNumbers.slice(
+    missingYearNumbers.indexOf(gapStart),
+    missingYearNumbers.indexOf(gapEnd) + 1
+  );
+  gaps.push({
+    startYear: `${gapStart - 1}-${String(gapStart).slice(-2)}`,
+    endYear: `${gapEnd}-${String(gapEnd + 1).slice(-2)}`,
+    gapYears: finalGapSize,
+    missingYears: finalMissingYears.map(y => `${y}-${String(y + 1).slice(-2)}`),
+  });
 
   return gaps;
 }
@@ -281,6 +324,70 @@ export function calculateAverageProfitMargin(filings: NormalizedFiling[]): numbe
  */
 export function hasEverHadLosses(filings: NormalizedFiling[]): boolean {
   return detectLossYears(filings).length > 0;
+}
+
+/**
+ * Calculate total missing years in the reporting period
+ * Returns count of years between first and last available year that have no data
+ */
+export function calculateMissingYearsCount(filings: NormalizedFiling[]): number {
+  const allYears = getAllYearMetrics(filings);
+  const availableYears = allYears
+    .filter(y => y.revenue !== null || y.profit !== null)
+    .map(y => getYearNumber(y.year));
+
+  if (availableYears.length < 2) return 0;
+
+  const sortedAvailable = [...new Set(availableYears)].sort((a, b) => a - b);
+  const firstYear = sortedAvailable[0];
+  const lastYear = sortedAvailable[sortedAvailable.length - 1];
+  const totalYearsInPeriod = lastYear - firstYear + 1;
+  const yearsWithData = sortedAvailable.length;
+
+  return totalYearsInPeriod - yearsWithData;
+}
+
+/**
+ * Calculate total reporting period years
+ * Returns count of all years from first to last available year
+ */
+export function calculateTotalReportingYears(filings: NormalizedFiling[]): number {
+  const allYears = getAllYearMetrics(filings);
+  const availableYears = allYears
+    .filter(y => y.revenue !== null || y.profit !== null)
+    .map(y => getYearNumber(y.year));
+
+  if (availableYears.length === 0) return 0;
+
+  const sortedAvailable = [...new Set(availableYears)].sort((a, b) => a - b);
+  const firstYear = sortedAvailable[0];
+  const lastYear = sortedAvailable[sortedAvailable.length - 1];
+
+  return lastYear - firstYear + 1;
+}
+
+/**
+ * Get list of missing financial years
+ */
+export function getMissingYears(filings: NormalizedFiling[]): string[] {
+  const allYears = getAllYearMetrics(filings);
+  const availableYears = allYears
+    .filter(y => y.revenue !== null || y.profit !== null)
+    .map(y => getYearNumber(y.year));
+
+  if (availableYears.length < 2) return [];
+
+  const sortedAvailable = [...new Set(availableYears)].sort((a, b) => a - b);
+  const firstYear = sortedAvailable[0];
+  const lastYear = sortedAvailable[sortedAvailable.length - 1];
+
+  const expectedYears: number[] = [];
+  for (let year = firstYear; year <= lastYear; year++) {
+    expectedYears.push(year);
+  }
+
+  const missingYearNumbers = expectedYears.filter(year => !sortedAvailable.includes(year));
+  return missingYearNumbers.map(y => `${y}-${String(y + 1).slice(-2)}`);
 }
 
 /**

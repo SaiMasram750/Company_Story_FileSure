@@ -15,6 +15,9 @@ import {
   detectDataGaps,
   calculateAverageProfitMargin,
   hasEverHadLosses,
+  calculateMissingYearsCount,
+  calculateTotalReportingYears,
+  getMissingYears,
 } from './calculations';
 import { formatINR, formatPercentage } from '../utils';
 
@@ -64,13 +67,19 @@ function generateSummary(filings: NormalizedFiling[]): string {
   const years = getAllYearMetrics(filings);
   if (years.length === 0) return 'No financial data available.';
 
+  const totalReportingYears = calculateTotalReportingYears(filings);
   const dataYears = years.filter(y => y.revenue !== null || y.profit !== null).length;
-  const timespan = years.length;
   const hasLosses = hasEverHadLosses(filings);
+  const missingYears = getMissingYears(filings);
 
   const profitStatus = hasLosses ? 'with periods of losses' : 'consistently profitable';
 
-  return `Financial records span ${timespan} years (${dataYears} years with complete accounting data), showing ${profitStatus} operations. The data reflects primary filings and does not include supplementary or withdrawn accounts.`;
+  let missingYearsText = '';
+  if (missingYears.length > 0) {
+    missingYearsText = ` Financial year ${missingYears.join(', ')} ${missingYears.length > 1 ? 'have' : 'has'} no available accounting data.`;
+  }
+
+  return `Financial records cover a reporting period of ${totalReportingYears} financial years, from ${years[0]?.year} to ${years[years.length - 1]?.year}. Financial data is available for ${dataYears} years, showing ${profitStatus} operations.${missingYearsText} The data reflects primary filings and does not include supplementary or withdrawn accounts.`;
 }
 
 /**
@@ -213,7 +222,7 @@ function detectAnomalies(filings: NormalizedFiling[]): FinancialAnomaly[] {
     anomalies.push({
       type: 'gap_in_years',
       year: `${gap.startYear}–${gap.endYear}`,
-      description: `Missing financial data for approximately ${gap.gapYears} year(s) between ${gap.startYear} and ${gap.endYear}`,
+      description: `Missing financial year ${gap.missingYears.join(', ')} between ${gap.startYear} and ${gap.endYear}`,
       metric: 'gap',
       magnitude: gap.gapYears,
     });
@@ -256,8 +265,11 @@ export function generateFinancialNarrative(
   const avgMargin = calculateAverageProfitMargin(filings);
   const hasLosses = hasEverHadLosses(filings);
 
+  // Correctly calculate years with and without data
   const yearsWithData = years.filter(y => y.revenue !== null || y.profit !== null).length;
-  const yearsWithoutData = years.length - yearsWithData;
+  const totalReportingYears = calculateTotalReportingYears(filings);
+  const yearsWithoutData = calculateMissingYearsCount(filings);
+  const missingYears = getMissingYears(filings);
 
   return {
     headline: generateHeadline(filings, company),
@@ -270,12 +282,14 @@ export function generateFinancialNarrative(
     },
     keyInsights: generateKeyInsights(filings),
     anomalies: detectAnomalies(filings),
-    gapsInData: detectDataGaps(filings).map(g => `${g.gapYears} year gap between ${g.startYear} and ${g.endYear}`),
+    gapsInData: detectDataGaps(filings).map(g => `${g.gapYears} year gap between ${g.startYear} and ${g.endYear} (missing: ${g.missingYears.join(', ')})`),
     timeline: {
       start: years[0]?.year || 'N/A',
       end: years[years.length - 1]?.year || 'N/A',
+      totalReportingYears,
       yearsWithData,
       yearsWithMissingData: yearsWithoutData,
+      missingYears,
     },
   };
 }
