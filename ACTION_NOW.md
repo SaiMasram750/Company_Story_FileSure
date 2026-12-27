@@ -1,4 +1,4 @@
-# 🚀 ACTION - Run FileSure NOW
+# 🚀 ACTION - Run CompanyBrief NOW
 
 ## Development Server is Running ✅
 
@@ -92,7 +92,7 @@ Cmd+Shift+R   (Mac)
 ```bash
 # Stop current server (Ctrl+C in terminal)
 # Then restart:
-cd d:\FileSure
+cd d:\CompanyBrief
 npm run dev
 ```
 
@@ -143,27 +143,27 @@ Try Chrome, Firefox, or Safari - might be browser-specific cache issue
 
 ### Start Dev Server
 ```bash
-cd d:\FileSure
+cd d:\CompanyBrief
 npm run dev
 ```
 
 ### Run Tests
 ```bash
-cd d:\FileSure
+cd d:\CompanyBrief
 npm test -- --run
 # Should show: 170 passed ✅
 ```
 
 ### Build for Production
 ```bash
-cd d:\FileSure
+cd d:\CompanyBrief
 npm run build
 # Should show: built in XXXms ✅
 ```
 
 ### Preview Production Build
 ```bash
-cd d:\FileSure
+cd d:\CompanyBrief
 npm run preview
 ```
 
@@ -248,3 +248,4 @@ Try resizing browser window:
 ---
 
 **Everything is configured and running. Just open the URL and explore!**
+

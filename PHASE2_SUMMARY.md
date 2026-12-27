@@ -413,3 +413,4 @@ const result = validateFilings(normalized);
 - **Type Definitions**: See `src/types/filing.ts`
 - **Run Tests**: `npm test -- --run`
 - **Build Project**: `npm run build`
+

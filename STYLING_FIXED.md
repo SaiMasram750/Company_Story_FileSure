@@ -1,4 +1,4 @@
-# ✅ FileSure - CSS/Styling Issue FIXED
+# ✅ CompanyBrief - CSS/Styling Issue FIXED
 
 ## Problem
 Tailwind CSS styling was not being applied. The page showed plain HTML without any styling.
@@ -81,21 +81,21 @@ When you open **http://localhost:5173/**, you will see:
 
 ### Start Development Server
 ```bash
-cd d:\FileSure
+cd d:\CompanyBrief
 npm run dev
 ```
 Then open: **http://localhost:5173/**
 
 ### Verify Build
 ```bash
-cd d:\FileSure
+cd d:\CompanyBrief
 npm run build
 ```
 Expected: Build succeeds with CSS file generated
 
 ### Run Tests
 ```bash
-cd d:\FileSure
+cd d:\CompanyBrief
 npm test -- --run
 ```
 Expected: 170/170 tests passing
@@ -140,3 +140,4 @@ If styling still doesn't appear:
 ---
 
 **All CSS issues have been resolved. The app should now display with full styling! 🎉**
+

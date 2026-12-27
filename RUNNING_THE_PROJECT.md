@@ -1,4 +1,4 @@
-# Running FileSure - Step-by-Step Guide
+# Running CompanyBrief - Step-by-Step Guide
 
 ## Current Status
 ✅ Development server running on http://localhost:5173/
@@ -11,7 +11,7 @@
 ## Step 1: Install Dependencies
 
 ```bash
-cd d:\FileSure
+cd d:\CompanyBrief
 npm install
 ```
 
@@ -213,7 +213,7 @@ To stop the dev server:
 ## Project Structure
 
 ```
-FileSure/
+CompanyBrief/
 ├── src/
 │   ├── App.tsx                      # Main app with tabs
 │   ├── components/                  # 15 React components
@@ -374,4 +374,5 @@ npm run build  # Builds and shows any other errors
 
 ---
 
-**FileSure is ready to run! 🚀**
+**CompanyBrief is ready to run! 🚀**
+

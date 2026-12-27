@@ -1,10 +1,10 @@
-# FileSure - Quick Start Guide
+# CompanyBrief - Quick Start Guide
 
 ## 🚀 Start the Project Now
 
 ### Option 1: Development Server (Recommended)
 ```bash
-cd d:\FileSure
+cd d:\CompanyBrief
 npm run dev
 ```
 
@@ -24,7 +24,7 @@ The app will load with:
 
 ### Option 2: Production Build + Local Preview
 ```bash
-cd d:\FileSure
+cd d:\CompanyBrief
 npm run build
 npm run preview
 ```
@@ -60,7 +60,7 @@ Then open: `http://localhost:4173/`
 
 ### Run Tests
 ```bash
-cd d:\FileSure
+cd d:\CompanyBrief
 npm test -- --run
 ```
 
@@ -68,7 +68,7 @@ Expected: **170/170 tests passing** ✅
 
 ### Check TypeScript
 ```bash
-cd d:\FileSure
+cd d:\CompanyBrief
 npx tsc --noEmit
 ```
 
@@ -76,7 +76,7 @@ Expected: **0 errors** ✅
 
 ### View Build Output
 ```bash
-cd d:\FileSure
+cd d:\CompanyBrief
 npm run build
 ```
 
@@ -87,7 +87,7 @@ Expected: **Build succeeds in ~900ms** ✅
 ## 📂 Project Structure
 
 ```
-FileSure/
+CompanyBrief/
 ├── src/
 │   ├── App.tsx                      # Main app with redesigned layout
 │   ├── components/                  # 13 UI components (redesigned)
@@ -262,7 +262,7 @@ npm run build
 **Run the project now:**
 
 ```bash
-cd d:\FileSure
+cd d:\CompanyBrief
 npm run dev
 ```
 
@@ -271,4 +271,5 @@ npm run dev
 http://localhost:5173/
 ```
 
-**Enjoy exploring FileSure with the new professional design!** 🚀
+**Enjoy exploring CompanyBrief with the new professional design!** 🚀
+

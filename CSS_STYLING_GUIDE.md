@@ -80,7 +80,7 @@ export default {
 
 ### To Start
 ```bash
-cd d:\FileSure
+cd d:\CompanyBrief
 npm run dev
 ```
 
@@ -158,7 +158,7 @@ document.querySelector('link[rel="stylesheet"]')
 ### Issue: Dev Server Not Running
 **Solution**:
 ```bash
-cd d:\FileSure
+cd d:\CompanyBrief
 npm run dev
 # Should output: "VITE vX.X.X  ready in XXX ms"
 ```
@@ -183,7 +183,7 @@ npm run dev
 
 ### Build with CSS
 ```bash
-cd d:\FileSure
+cd d:\CompanyBrief
 npm run build
 ```
 
@@ -214,7 +214,7 @@ ls -lh dist/assets/*.css
 
 ### Run Tests (CSS Shouldn't Affect Tests)
 ```bash
-cd d:\FileSure
+cd d:\CompanyBrief
 npm test -- --run
 ```
 
@@ -301,7 +301,7 @@ If styling is still not appearing:
 
 1. **Clear everything**:
    ```bash
-   cd d:\FileSure
+   cd d:\CompanyBrief
    rm -r dist node_modules/.vite
    npm run dev
    ```
@@ -319,3 +319,4 @@ If styling is still not appearing:
 ---
 
 **CSS is now configured and working. The app should display with full styling!** 🎉
+

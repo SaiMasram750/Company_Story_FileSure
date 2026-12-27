@@ -1,6 +1,6 @@
-# FileSure: Financial Storytelling for Tarangini Packaging
+# CompanyBrief: Financial Storytelling for Tarangini Packaging
 
-A React + TypeScript + Vite web application that transforms raw financial filing data into interactive financial narratives. FileSure normalizes messy company financial records, validates data integrity, generates insights, and presents them through interactive explorers and audit trails.
+A React + TypeScript + Vite web application that transforms raw financial filing data into interactive financial narratives. CompanyBrief normalizes messy company financial records, validates data integrity, generates insights, and presents them through interactive explorers and audit trails.
 
 ## Features
 
@@ -60,7 +60,7 @@ A React + TypeScript + Vite web application that transforms raw financial filing
 ## Project Structure
 
 ```
-FileSure/
+CompanyBrief/
 ├── src/
 │   ├── App.tsx                      # Main app with tab navigation
 │   ├── main.tsx                     # React entry point
@@ -358,3 +358,4 @@ MIT (or project-specific)
 ## Author
 
 Built for Tarangini Packaging Private Limited
+

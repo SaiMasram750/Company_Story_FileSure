@@ -1,8 +1,8 @@
-# FileSure Design System Reference
+# CompanyBrief Design System Reference
 
 ## Overview
 
-FileSure UI uses a professional minimalist design system based on the reference FileSure Careers webpage. This document serves as a reference for maintaining visual consistency.
+CompanyBrief UI uses a professional minimalist design system based on the reference CompanyBrief Careers webpage. This document serves as a reference for maintaining visual consistency.
 
 ---
 
@@ -479,3 +479,4 @@ For design questions or updates, refer to:
 2. Component implementations in `src/components/`
 3. `tailwind.config.js` for color/token definitions
 4. UI Redesign Summary (`UI_REDESIGN_SUMMARY.md`)
+
